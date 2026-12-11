@@ -1,0 +1,13 @@
+// Scenario 01: Brute-force logons (MITRE ATT&CK T1110, Kill Chain: Delivery / Exploitation)
+// The regex is created for general OpenSSH operational logs output format, change the user search field to look for a specific user login, remove it to see all the login attempts
+// Check the Fields sidebar and adjust before running.
+
+// 1. Table of all login attempts with time and verdict
+index=main ("Failed password" OR "Accepted password") source="WinEventLog:OpenSSH/Operational"
+ | rex "(?<outcome>Failed|Accepted) password for (?:invalid user )?(?<user>\S+) from (?<src_ip>\d{1,3}(?:\.\d{1,3}){3})"
+ | search user=ClientUser
+ | table _time, src_ip, outcome, user
+
+The query is for OpenSSH Operational logs since the Windows security logs doesn't log the IP Address from where the login came.
+
+stats count by  can be used to check all the failed and succesful logins from various ip addresses

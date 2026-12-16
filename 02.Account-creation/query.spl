@@ -3,22 +3,9 @@
 // (who performed the action and who was affected), so check a raw event and adjust names or use rex.
 
 // 1. Detection: account created (4720) or added to a local group (4732)
-index=wineventlog (EventCode=4720 OR EventCode=4732)
-| sort 0 _time
-| table _time, host, EventCode, Account_Name, Group_Name
+index=main (EventID=4720 OR EventID=4732)
+| table \_time,Caller\_User\_Name,EventID,user,result
 
-// 2. Correlation: both events on the same host (account created AND added to a group)
-// Refine by account name once you have confirmed which field holds the target account.
-index=wineventlog (EventCode=4720 OR EventCode=4732)
-| eval action=case(EventCode=4720, "account_created", EventCode=4732, "added_to_group")
-| stats earliest(_time) AS first_seen, latest(_time) AS last_seen, values(action) AS actions BY host
-| where mvcount(actions)=2
-| convert ctime(first_seen) ctime(last_seen)
-
-// 3. Supporting evidence: command-line account creation (requires Sysmon Event ID 1 in the sysmon index)
-index=sysmon EventCode=1 (CommandLine="*net user*" OR CommandLine="*net1 user*" OR CommandLine="*net localgroup*")
-| table _time, host, User, ParentImage, CommandLine
-
-// 4. Follow-up: did the new account log in? Replace <NEW_ACCOUNT> with the created account name.
-index=wineventlog EventCode=4624 Account_Name="<NEW_ACCOUNT>"
-| table _time, host, Logon_Type, Source_Network_Address
+// 2. Follow-up: did the new account log in? Replace <NEW_ACCOUNT> with the created account name.
+index=main EventCode=4624 Account_Name="<NEW_ACCOUNT>"
+| table _time, host, Logon_Type

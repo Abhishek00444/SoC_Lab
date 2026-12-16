@@ -21,19 +21,12 @@
 At 2026-12-08 15:23:35, Windows recorded the creation of a new local user account, T1136.001\_CMD, followed immediately by that account being added to the local Administrators group. The activity was performed by clientuser. A new account that is immediately made an administrator is a common persistence technique, because it lets an attacker return even if the original access is removed. This was a controlled simulation I ran in my own lab.
 
 ## 2\. Detection
-
 &#x20;Two Windows Security events are central to this scenario:
-
 &#x20; 
-
 &#x20;- 4720: a user account was created.
-
 &#x20;- 4732: a member was added to a security-enabled local group (here, Administrators).
-
 &#x20; 
-
 &#x20;The first search lists both events (also saved in query.spl):
-
 &#x20; 
 
 ```spl

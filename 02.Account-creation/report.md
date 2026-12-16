@@ -31,13 +31,12 @@ At 2026-12-08 15:23:35, Windows recorded the creation of a new local user accoun
 
 ```spl
 
-&#x20;index=main (EventID=4720 OR EventID=4732)
-
-&#x20;| table \_time,Caller\_User\_Name,EventID,user,result
+index=main (EventID=4720 OR EventID=4732)
+| table \_time,Caller\_User\_Name,EventID,user,result
 
 ```
 
-&#x20;**Result**: check result.jpg
+**Result**: check result.jpg
 
 ## 3\. Investigation timeline
 
@@ -61,17 +60,13 @@ At 2026-12-08 15:23:35, Windows recorded the creation of a new local user accoun
 ## 4\. Did the new account get used?
 
 A new account is only a persistence risk if someone logs in with it. I checked for successful logons by the new account:
-&#x20; 
 
 ```spl
-
-&#x20;index=wineventlog EventCode=4624 Account\_Name="<NEW\_ACCOUNT>"
-
-&#x20;| table \_time, host, Logon\_Type
+index=main EventCode=4624 Account\_Name="<NEW\_ACCOUNT>"
+| table \_time, host, Logon\_Type
 
 ```
-
-&#x20;**Result**: No logon to these accounts were observed]
+**Result**: No logon to these accounts were observed]
 
 ## 5\. Verdict
 

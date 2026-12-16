@@ -61,7 +61,6 @@ At 2026-12-08 15:23:35, Windows recorded the creation of a new local user accoun
 ## 4\. Did the new account get used?
 
 A new account is only a persistence risk if someone logs in with it. I checked for successful logons by the new account:
-
 &#x20; 
 
 ```spl

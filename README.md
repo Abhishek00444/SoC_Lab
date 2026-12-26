@@ -49,10 +49,8 @@ Each scenario has its own folder with an incident report, the Splunk query, and 
 
 |#|Scenario|MITRE ATT\&CK|Kill Chain phase|Status|
 |-|-|-|-|-|
-|1|[Brute-force logons](01-brute-force/report.md)|[T1110](https://attack.mitre.org/techniques/T1110/)|Delivery / Exploitation|Done|
-|2|Encoded PowerShell|[T1059.001](https://attack.mitre.org/techniques/T1059/001/)|Installation / Actions on Objectives|Planned|
-|3|New local admin account|[T1136](https://attack.mitre.org/techniques/T1136/)|Installation|Planned|
-|4|Scheduled task persistence|[T1053.005](https://attack.mitre.org/techniques/T1053/005/)|Installation / Persistence|Planned|
+|1|[Brute-force logons](01-brute-force/report.md)|[T1110](https://attack.mitre.org/techniques/T1110/)|Delivery / Exploitation
+|2|New local admin account|[T1136](https://attack.mitre.org/techniques/T1136/)|Installation
 
 This table is updated as each scenario is completed.
 

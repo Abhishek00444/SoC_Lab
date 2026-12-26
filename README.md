@@ -49,8 +49,11 @@ Each scenario has its own folder with an incident report, the Splunk query, and 
 
 |#|Scenario|MITRE ATT\&CK|Kill Chain phase|Status|
 |-|-|-|-|-|
-|1|[Brute-force logons](01-brute-force/report.md)|[T1110](https://attack.mitre.org/techniques/T1110/)|Delivery / Exploitation
-|2|New local admin account|[T1136](https://attack.mitre.org/techniques/T1136/)|Installation
+|1|[Brute-force logons]|[T1110]|Delivery / Exploitation
+|2|New local admin account|[T1136]|Installation
+|3| Phishing email analysis|T1566.002|Delivery
+
+Rename the scenarios table heading to include a short note on what's in the folder, or add a one-line description.
 
 This table is updated as each scenario is completed.
 
